@@ -1,4 +1,4 @@
-# AUTO-GENERATED FILE — Regenerate with: make gen
+# AUTO-GENERATED FILE — Regenerate with: make check
 """Protocols for DBT Oracle WMS integration points.
 
 Composes the family-part protocols from ``_protocols/`` (base,
