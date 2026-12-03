@@ -1,4 +1,4 @@
-# AUTO-GENERATED FILE — Regenerate with: make gen
+# AUTO-GENERATED FILE — Regenerate with: make check
 """Domain models for DBT Oracle WMS workflows.
 
 Copyright (c) 2026 FLEXT Team. All rights reserved.

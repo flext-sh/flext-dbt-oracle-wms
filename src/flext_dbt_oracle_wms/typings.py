@@ -1,4 +1,4 @@
-# AUTO-GENERATED FILE — Regenerate with: make gen
+# AUTO-GENERATED FILE — Regenerate with: make check
 """FLEXT Dbt Oracle WMS Types — MRO composition of parent type namespaces.
 
 No domain-specific types are actively used via t.DbtOracleWms.*.
