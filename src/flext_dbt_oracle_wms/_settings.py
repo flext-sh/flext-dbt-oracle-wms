@@ -9,6 +9,8 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
+from flext_core import SettingsConfigDict
+
 from collections.abc import Mapping, Sequence
 from typing import TYPE_CHECKING, Annotated
 
@@ -21,7 +23,7 @@ class FlextDbtOracleWmsSettings(FlextMeltanoSettings):
     Fields live under ``settings.DbtOracleWms.*``.
     """
 
-    model_config = m.SettingsConfigDict(
+    model_config = SettingsConfigDict(
         env_prefix="FLEXT_DBT_ORACLE_WMS_",
         env_nested_delimiter="__",
         extra="ignore",
