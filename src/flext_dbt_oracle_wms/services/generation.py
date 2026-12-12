@@ -146,7 +146,9 @@ class FlextDbtOracleWmsGeneration(FlextDbtOracleWmsMetadata):
                 transformation=m.DbtOracleWms.TransformationResult(
                     transformed_tables=tuple(command_result.command),
                     requested_models=tuple(model_names),
-                    command_result=command_result,
+                    command_result=command_result.model_dump(
+                        by_alias=True, mode="json"
+                    ),
                 ),
             ),
         )
