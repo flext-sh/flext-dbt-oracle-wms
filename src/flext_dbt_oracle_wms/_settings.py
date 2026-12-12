@@ -12,6 +12,7 @@ from __future__ import annotations
 from collections.abc import Mapping, Sequence
 from typing import TYPE_CHECKING, Annotated
 
+from flext_core import FlextSettingsConfig
 from flext_meltano import FlextMeltanoSettings, m
 
 
@@ -21,7 +22,7 @@ class FlextDbtOracleWmsSettings(FlextMeltanoSettings):
     Fields live under ``settings.DbtOracleWms.*``.
     """
 
-    model_config = m.SettingsConfigDict(
+    model_config = FlextSettingsConfig.SettingsConfigDict(
         env_prefix="FLEXT_DBT_ORACLE_WMS_",
         env_nested_delimiter="__",
         extra="ignore",
