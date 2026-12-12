@@ -146,7 +146,10 @@ class FlextDbtOracleWmsGeneration(FlextDbtOracleWmsMetadata):
                 transformation=m.DbtOracleWms.TransformationResult(
                     transformed_tables=tuple(command_result.command),
                     requested_models=tuple(model_names),
-                    command_result=command_result,
+                    command_result=m.Meltano.CommandExecutionResult.model_validate(
+                        command_result,
+                        from_attributes=True,
+                    ),
                 ),
             ),
         )
