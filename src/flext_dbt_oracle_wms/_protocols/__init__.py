@@ -32,7 +32,17 @@ if TYPE_CHECKING:
     )
 
 
-__all__: tuple[str, ...] = (
+_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
+    "FlextDbtOracleWmsProtocolsBase": ".base",
+    "FlextDbtOracleWmsProtocolsConnection": ".connection",
+    "FlextDbtOracleWmsProtocolsContracts": ".contracts",
+    "FlextDbtOracleWmsProtocolsDbt": ".dbt",
+    "FlextDbtOracleWmsProtocolsDbtRunner": ".dbt_runner",
+    "FlextDbtOracleWmsProtocolsItems": ".items",
+    "FlextDbtOracleWmsProtocolsWmsClient": ".wms_client",
+    "FlextDbtOracleWmsProtocolsWorkflow": ".workflow",
+}
+__all__ = (
     "FlextDbtOracleWmsProtocolsBase",
     "FlextDbtOracleWmsProtocolsConnection",
     "FlextDbtOracleWmsProtocolsContracts",
@@ -43,28 +53,4 @@ __all__: tuple[str, ...] = (
     "FlextDbtOracleWmsProtocolsWorkflow",
 )
 
-install_lazy_exports(
-    __name__,
-    globals(),
-    {
-        "FlextDbtOracleWmsProtocolsBase": ".base",
-        "FlextDbtOracleWmsProtocolsConnection": ".connection",
-        "FlextDbtOracleWmsProtocolsContracts": ".contracts",
-        "FlextDbtOracleWmsProtocolsDbt": ".dbt",
-        "FlextDbtOracleWmsProtocolsDbtRunner": ".dbt_runner",
-        "FlextDbtOracleWmsProtocolsItems": ".items",
-        "FlextDbtOracleWmsProtocolsWmsClient": ".wms_client",
-        "FlextDbtOracleWmsProtocolsWorkflow": ".workflow",
-    },
-    public_exports=__all__,
-    deferred_members=(
-        "FlextDbtOracleWmsProtocolsBase",
-        "FlextDbtOracleWmsProtocolsConnection",
-        "FlextDbtOracleWmsProtocolsContracts",
-        "FlextDbtOracleWmsProtocolsDbt",
-        "FlextDbtOracleWmsProtocolsDbtRunner",
-        "FlextDbtOracleWmsProtocolsItems",
-        "FlextDbtOracleWmsProtocolsWmsClient",
-        "FlextDbtOracleWmsProtocolsWorkflow",
-    ),
-)
+install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)

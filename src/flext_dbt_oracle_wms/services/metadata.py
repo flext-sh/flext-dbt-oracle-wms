@@ -113,15 +113,10 @@ class FlextDbtOracleWmsMetadata(FlextDbtOracleWmsBase):
 
         """
         self.logger.info("Getting WMS inventory info: %s", item_id)
-        inventory_result = self._extract_entity_records(
-            "items",
-            [item_id],
+        return self._fetch_entity(
+            ("items", item_id),
             ("item_id", "item_number", "id", "sku"),
-        )
-        if inventory_result.failure:
-            return r[p.OracleWms.InventoryItem].from_failure(inventory_result)
-        return r[p.OracleWms.InventoryItem].ok(
-            m.OracleWms.InventoryItem.model_validate(inventory_result.value[0]),
+            m.OracleWms.InventoryItem,
         )
 
     def fetch_wms_shipment_info(
@@ -139,16 +134,33 @@ class FlextDbtOracleWmsMetadata(FlextDbtOracleWmsBase):
 
         """
         self.logger.info("Getting WMS shipment info: %s", shipment_id)
-        shipment_result = self._extract_entity_records(
-            "shipments",
-            [shipment_id],
+        return self._fetch_entity(
+            ("shipments", shipment_id),
             ("shipment_id", "tracking_number", "id"),
+            m.OracleWms.Shipment,
         )
-        if shipment_result.failure:
-            return r[p.OracleWms.Shipment].from_failure(shipment_result)
-        return r[p.OracleWms.Shipment].ok(
-            m.OracleWms.Shipment.model_validate(shipment_result.value[0]),
+
+    def _fetch_entity[EntityT: t.BaseModelType](
+        self,
+        entity: tuple[str, str],
+        identifier_fields: Sequence[str],
+        model_cls: type[EntityT],
+    ) -> p.Result[EntityT]:
+        """Extract one entity record by identifier and validate it once.
+
+        Returns:
+            Result wrapping the validated entity, or the extraction failure.
+
+        """
+        entity_name, entity_id = entity
+        records = self._extract_entity_records(
+            entity_name,
+            [entity_id],
+            identifier_fields,
         )
+        if records.failure:
+            return r[EntityT].from_failure(records)
+        return r[EntityT].ok(model_cls.model_validate(records.value[0]))
 
 
 __all__: list[str] = ["FlextDbtOracleWmsMetadata"]
