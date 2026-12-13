@@ -138,6 +138,33 @@ class TestsFlextDbtOracleWmsApi:
         tm.that(result.value, eq=[{"entity": entity_name}])
         tm.that(wms.extracted_entities, eq=(entity_name,))
 
+    def test_entity_lookups_filter_before_validating(self) -> None:
+        """Resolve each public lookup by its own alternate identifier."""
+        wms = u.Tests.ScriptedWmsClient(
+            records_by_entity={
+                "items": ({"sku": "other"}, {"sku": "sku-2", "id": "i2"}),
+                "shipments": ({"tracking_number": "track-1", "id": "s1"},),
+            },
+        )
+        facade = self._facade(wms=wms)
+
+        item = facade.fetch_wms_inventory_info("sku-2")
+        shipment = facade.fetch_wms_shipment_info("track-1")
+
+        tm.that(tm.ok(item), eq=m.OracleWms.InventoryItem(id="i2", sku="sku-2"))
+        tm.that(
+            tm.ok(shipment),
+            eq=m.OracleWms.Shipment(id="s1", tracking_number="track-1"),
+        )
+        tm.that(wms.extracted_entities, eq=("items", "shipments"))
+
+    def test_entity_lookups_propagate_missing_identifiers(self) -> None:
+        """Unmatched identifiers retain the failure from the matching entity."""
+        facade = self._facade()
+
+        tm.fail(facade.fetch_wms_inventory_info("missing"), has="No items records")
+        tm.fail(facade.fetch_wms_shipment_info("missing"), has="No shipments records")
+
     def test_run_workflow_with_transformations_returns_pipeline_summary(self) -> None:
         """Test run workflow with transformations returns pipeline summary."""
         facade = self._facade()
