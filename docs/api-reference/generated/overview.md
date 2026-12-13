@@ -18,16 +18,15 @@
   Development :: Libraries :: Python Modules, Typing :: Typed
 - Project class: `integration`
 - Keywords: `data-transformation`, `dbt`, `enterprise`, `flext`, `sql`, `typed`
-- Main facades: `FlextDbtOracleWms`, `FlextDbtOracleWmsCliService`,
-  `FlextDbtOracleWmsConfig`, `FlextDbtOracleWmsConstants`, `FlextDbtOracleWmsModels`,
-  `FlextDbtOracleWmsProtocols`, `FlextDbtOracleWmsServiceBase`,
-  `FlextDbtOracleWmsSettings` (+3 more)
-- Alias exports: `c`, `d`, `e`, `h`, `m`, `p`, `r`, `s`, `t`, `u`, `x`
-- Public symbol exports: `FlextDbtOracleWms`, `FlextDbtOracleWmsCliService`,
-  `FlextDbtOracleWmsConfig`, `FlextDbtOracleWmsConstants`, `FlextDbtOracleWmsModels`,
-  `FlextDbtOracleWmsProtocols`, `FlextDbtOracleWmsServiceBase`,
-  `FlextDbtOracleWmsSettings`, `FlextDbtOracleWmsTypes`, `FlextDbtOracleWmsUtilities`
-  (+5 more)
+- Main facades: `FlextDbtOracleWmsVersion`, `FlextDbtOracleWmsConfig`,
+  `FlextDbtOracleWmsSettings`, `FlextDbtOracleWms`, `FlextDbtOracleWmsServiceBase`,
+  `FlextDbtOracleWmsCliService`, `FlextDbtOracleWmsConstants`, `FlextDbtOracleWmsModels`
+  (+3 more)
+- Alias exports: `s`, `c`, `m`, `p`, `t`, `u`, `d`, `h`, `r`, `x`, `e`
+- Public symbol exports: `FlextDbtOracleWmsVersion`, `FlextDbtOracleWmsConfig`,
+  `config`, `FlextDbtOracleWmsSettings`, `settings`, `FlextDbtOracleWms`,
+  `dbt_oracle_wms`, `FlextDbtOracleWmsServiceBase`, `FlextDbtOracleWmsCliService`,
+  `main` (+5 more)
 - Exported module shortcuts: *none*
 - Generated module pages: `8`
 

@@ -27,9 +27,9 @@ This section is generated from public exports and real docstrings.
 
 ## Surface Summary
 
-- Primary facades: `FlextDbtOracleWms`, `FlextDbtOracleWmsCliService`,
-  `FlextDbtOracleWmsConfig`, `FlextDbtOracleWmsConstants`, `FlextDbtOracleWmsModels`,
-  `FlextDbtOracleWmsProtocols` (+5 more)
+- Primary facades: `FlextDbtOracleWmsVersion`, `FlextDbtOracleWmsConfig`,
+  `FlextDbtOracleWmsSettings`, `FlextDbtOracleWms`, `FlextDbtOracleWmsServiceBase`,
+  `FlextDbtOracleWmsCliService` (+5 more)
 - Generated module pages: `8`
 
 Back to [project docs](../index.md).

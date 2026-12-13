@@ -15,12 +15,9 @@ if TYPE_CHECKING:
     from flext_dbt_oracle_wms._typings.base import FlextDbtOracleWmsTypesBase
 
 
-__all__: tuple[str, ...] = ("FlextDbtOracleWmsTypesBase",)
+_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
+    "FlextDbtOracleWmsTypesBase": ".base",
+}
+__all__ = ("FlextDbtOracleWmsTypesBase",)
 
-install_lazy_exports(
-    __name__,
-    globals(),
-    {"FlextDbtOracleWmsTypesBase": ".base"},
-    public_exports=__all__,
-    deferred_members=("FlextDbtOracleWmsTypesBase",),
-)
+install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)

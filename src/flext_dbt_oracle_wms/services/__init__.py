@@ -19,7 +19,14 @@ if TYPE_CHECKING:
     from flext_dbt_oracle_wms.services.workflow import FlextDbtOracleWmsWorkflow
 
 
-__all__: tuple[str, ...] = (
+_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
+    "FlextDbtOracleWmsBase": ".service_base",
+    "FlextDbtOracleWmsClient": ".client",
+    "FlextDbtOracleWmsGeneration": ".generation",
+    "FlextDbtOracleWmsMetadata": ".metadata",
+    "FlextDbtOracleWmsWorkflow": ".workflow",
+}
+__all__ = (
     "FlextDbtOracleWmsBase",
     "FlextDbtOracleWmsClient",
     "FlextDbtOracleWmsGeneration",
@@ -27,15 +34,4 @@ __all__: tuple[str, ...] = (
     "FlextDbtOracleWmsWorkflow",
 )
 
-install_lazy_exports(
-    __name__,
-    globals(),
-    {
-        "FlextDbtOracleWmsBase": ".service_base",
-        "FlextDbtOracleWmsClient": ".client",
-        "FlextDbtOracleWmsGeneration": ".generation",
-        "FlextDbtOracleWmsMetadata": ".metadata",
-        "FlextDbtOracleWmsWorkflow": ".workflow",
-    },
-    public_exports=__all__,
-)
+install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)

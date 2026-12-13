@@ -24,27 +24,17 @@ if TYPE_CHECKING:
     )
 
 
-__all__: tuple[str, ...] = (
+_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
+    "FlextDbtOracleWmsUtilitiesBase": ".base",
+    "FlextDbtOracleWmsUtilitiesModelBuilder": ".model_builder",
+    "FlextDbtOracleWmsUtilitiesService": ".service",
+    "FlextDbtOracleWmsUtilitiesTransformer": ".transformer",
+}
+__all__ = (
     "FlextDbtOracleWmsUtilitiesBase",
     "FlextDbtOracleWmsUtilitiesModelBuilder",
     "FlextDbtOracleWmsUtilitiesService",
     "FlextDbtOracleWmsUtilitiesTransformer",
 )
 
-install_lazy_exports(
-    __name__,
-    globals(),
-    {
-        "FlextDbtOracleWmsUtilitiesBase": ".base",
-        "FlextDbtOracleWmsUtilitiesModelBuilder": ".model_builder",
-        "FlextDbtOracleWmsUtilitiesService": ".service",
-        "FlextDbtOracleWmsUtilitiesTransformer": ".transformer",
-    },
-    public_exports=__all__,
-    deferred_members=(
-        "FlextDbtOracleWmsUtilitiesBase",
-        "FlextDbtOracleWmsUtilitiesModelBuilder",
-        "FlextDbtOracleWmsUtilitiesService",
-        "FlextDbtOracleWmsUtilitiesTransformer",
-    ),
-)
+install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)

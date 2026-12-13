@@ -21,7 +21,14 @@ if TYPE_CHECKING:
     from flext_dbt_oracle_wms._models.workflow import FlextDbtOracleWmsModelsWorkflow
 
 
-__all__: tuple[str, ...] = (
+_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
+    "FlextDbtOracleWmsModelsBase": ".base",
+    "FlextDbtOracleWmsModelsConnection": ".connection",
+    "FlextDbtOracleWmsModelsDbt": ".dbt",
+    "FlextDbtOracleWmsModelsItems": ".items",
+    "FlextDbtOracleWmsModelsWorkflow": ".workflow",
+}
+__all__ = (
     "FlextDbtOracleWmsModelsBase",
     "FlextDbtOracleWmsModelsConnection",
     "FlextDbtOracleWmsModelsDbt",
@@ -29,22 +36,4 @@ __all__: tuple[str, ...] = (
     "FlextDbtOracleWmsModelsWorkflow",
 )
 
-install_lazy_exports(
-    __name__,
-    globals(),
-    {
-        "FlextDbtOracleWmsModelsBase": ".base",
-        "FlextDbtOracleWmsModelsConnection": ".connection",
-        "FlextDbtOracleWmsModelsDbt": ".dbt",
-        "FlextDbtOracleWmsModelsItems": ".items",
-        "FlextDbtOracleWmsModelsWorkflow": ".workflow",
-    },
-    public_exports=__all__,
-    deferred_members=(
-        "FlextDbtOracleWmsModelsBase",
-        "FlextDbtOracleWmsModelsConnection",
-        "FlextDbtOracleWmsModelsDbt",
-        "FlextDbtOracleWmsModelsItems",
-        "FlextDbtOracleWmsModelsWorkflow",
-    ),
-)
+install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)
