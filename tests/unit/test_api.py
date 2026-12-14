@@ -9,8 +9,10 @@ from __future__ import annotations
 
 from collections.abc import Sequence
 
+import flext_infra
+
 from flext_dbt_oracle_wms.services import FlextDbtOracleWmsClient
-from tests import FlextDbtOracleWms, FlextDbtOracleWmsSettings, c, m, p, r, tm, u
+from tests import FlextDbtOracleWms, FlextDbtOracleWmsSettings, m, p, r, tm, u
 
 
 class TestsFlextDbtOracleWmsApi:
@@ -123,7 +125,9 @@ class TestsFlextDbtOracleWmsApi:
 
         tm.fail(result, has="catalog")
 
-    @c.Tests.MARK.parametrize("entity_name", ["items", "shipments"])
+    @flext_infra.FlextInfraTestRunner.nodes.mark.parametrize(
+        "entity_name", ["items", "shipments"]
+    )
     def test_extract_returns_records_for_the_requested_entity(
         self,
         entity_name: str,

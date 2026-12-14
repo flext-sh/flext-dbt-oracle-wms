@@ -7,6 +7,8 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
+import flext_infra
+
 from flext_dbt_oracle_wms import FlextDbtOracleWms, FlextDbtOracleWmsCliService
 from tests import c, main, settings, tm
 
@@ -15,7 +17,7 @@ class TestsFlextDbtOracleWmsModuleGovernance:
     """Behavior contract for flext_dbt_oracle_wms package entrypoints."""
 
     @staticmethod
-    @c.Tests.MARK.parametrize(
+    @flext_infra.FlextInfraTestRunner.nodes.mark.parametrize(
         (c.HandlerMode.COMMAND, "expected_exit_code"),
         [("info", 0), ("unknown", 1), ("", 1)],
     )
@@ -28,7 +30,7 @@ class TestsFlextDbtOracleWmsModuleGovernance:
         tm.that(service.execute_command(command), eq=expected_exit_code)
 
     @staticmethod
-    @c.Tests.MARK.parametrize("argv", [[], ["info"]])
+    @flext_infra.FlextInfraTestRunner.nodes.mark.parametrize("argv", [[], ["info"]])
     def test_main_entrypoint_defaults_to_info_success(argv: list[str]) -> None:
         """Test main entrypoint defaults to info success."""
         tm.that(main(argv), eq=0)
