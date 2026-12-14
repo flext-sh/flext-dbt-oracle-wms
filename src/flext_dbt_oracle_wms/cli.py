@@ -55,7 +55,7 @@ class FlextDbtOracleWmsCliService:
             "discover": self._handle_discover,
             "extract": lambda: self.handle_extract(args),
             "pipeline": self._handle_pipeline,
-            "info": self.handle_info,
+            "info": self._handle_info,
         }
         func = callables.get(command)
         if func is None:
@@ -126,7 +126,7 @@ class FlextDbtOracleWmsCliService:
         return r[str].ok("Extraction completed successfully")
 
     @staticmethod
-    def handle_info() -> p.Result[str]:
+    def _handle_info() -> p.Result[str]:
         """Handle the package info command.
 
         Returns:
