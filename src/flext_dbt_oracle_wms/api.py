@@ -40,7 +40,23 @@ class FlextDbtOracleWms(FlextDbtOracleWmsWorkflow):
         super().__init__(settings=settings, client=client, service=service)
 
 
-dbt_oracle_wms: FlextDbtOracleWms = FlextDbtOracleWms.fetch_global()
-"""Process-wide DBT Oracle WMS facade singleton resolved from the global container."""
+if TYPE_CHECKING:
+    dbt_oracle_wms: FlextDbtOracleWms
+
+
+def __getattr__(name: str) -> FlextDbtOracleWms:
+    """Resolve the dbt_oracle_wms singleton only when it is read.
+
+    Returns:
+        The validated process-wide singleton.
+
+    Raises:
+        AttributeError: For any other name.
+
+    """
+    if name == "dbt_oracle_wms":
+        return FlextDbtOracleWms.fetch_global()
+    raise AttributeError(name)
+
 
 __all__: list[str] = ["FlextDbtOracleWms", "dbt_oracle_wms"]
