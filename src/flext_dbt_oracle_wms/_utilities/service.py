@@ -62,8 +62,8 @@ class FlextDbtOracleWmsUtilitiesService:
                 ),
             )
 
+        @staticmethod
         def log_workflow_completion(
-            self,
             tracking_info: p.DbtOracleWms.WorkflowTracking,
             result: p.Result[p.DbtOracleWms.WorkflowResult],
         ) -> None:
@@ -81,8 +81,8 @@ class FlextDbtOracleWmsUtilitiesService:
                 success=result.success,
             )
 
+        @staticmethod
         def track_workflow_execution(
-            self,
             workflow_name: str,
             workflow_type: str,
             entity_names: Sequence[str] | None = None,
