@@ -137,7 +137,7 @@ class FlextDbtOracleWmsClient:
             extract_result = self.extract_oracle_wms_data(entity_name, filters)
             if extract_result.failure:
                 return r[p.DbtOracleWms.PipelineResult].from_failure(extract_result)
-            validate_result = self.validate_oracle_wms_data(
+            validate_result = self._validate_oracle_wms_data(
                 entity_name,
                 extract_result.value,
             )
@@ -219,7 +219,7 @@ class FlextDbtOracleWmsClient:
         # directly (no generic wrapper, no fabricated models_run/execution_method keys).
         return dbt_result
 
-    def validate_oracle_wms_data(
+    def _validate_oracle_wms_data(
         self,
         entity_name: str,
         records: Sequence[t.ConfigurationMapping],

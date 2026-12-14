@@ -52,10 +52,10 @@ class FlextDbtOracleWmsCliService:
 
         """
         callables: Mapping[str, Callable[[], p.Result[str]]] = {
-            "discover": self.handle_discover,
+            "discover": self._handle_discover,
             "extract": lambda: self.handle_extract(args),
-            "pipeline": self.handle_pipeline,
-            "info": self.handle_info,
+            "pipeline": self._handle_pipeline,
+            "info": self._handle_info,
         }
         func = callables.get(command)
         if func is None:
@@ -82,7 +82,7 @@ class FlextDbtOracleWmsCliService:
             command_options["entity"] = command_args[1]
         return self.execute_command(command, command_options or None)
 
-    def handle_discover(self) -> p.Result[str]:
+    def _handle_discover(self) -> p.Result[str]:
         """Handle the discover command.
 
         Returns:
@@ -126,7 +126,7 @@ class FlextDbtOracleWmsCliService:
         return r[str].ok("Extraction completed successfully")
 
     @staticmethod
-    def handle_info() -> p.Result[str]:
+    def _handle_info() -> p.Result[str]:
         """Handle the package info command.
 
         Returns:
@@ -135,7 +135,7 @@ class FlextDbtOracleWmsCliService:
         """
         return r[str].ok("FLEXT DBT Oracle WMS")
 
-    def handle_pipeline(self) -> p.Result[str]:
+    def _handle_pipeline(self) -> p.Result[str]:
         """Handle the full pipeline command.
 
         Returns:
