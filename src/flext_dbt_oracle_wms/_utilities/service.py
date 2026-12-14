@@ -8,7 +8,6 @@ SPDX-License-Identifier: MIT
 from __future__ import annotations
 
 from collections.abc import Sequence
-from typing import ClassVar
 
 from flext_meltano import r, u
 
@@ -22,7 +21,6 @@ class FlextDbtOracleWmsUtilitiesService:
         """Workflow and monitoring service helpers."""
 
         PERFORMANCE_RECOMMENDATION_THRESHOLD: int = 20
-        logger: ClassVar[p.Logger] = u.fetch_logger(__name__)
 
         def __init__(self, settings: p.DbtOracleWms.SettingsGroup) -> None:
             """Bind the service to the injected dbt Oracle WMS settings.
@@ -77,7 +75,7 @@ class FlextDbtOracleWmsUtilitiesService:
                     logged.
 
             """
-            self.logger.info(
+            u.fetch_logger(__name__).info(
                 "Workflow completion",
                 tracking_id=tracking_info.tracking_id,
                 success=result.success,
@@ -104,7 +102,7 @@ class FlextDbtOracleWmsUtilitiesService:
 
             """
             _ = additional_data
-            self.logger.info("Tracking workflow execution")
+            u.fetch_logger(__name__).info("Tracking workflow execution")
             return m.DbtOracleWms.WorkflowTracking(
                 workflow_name=workflow_name,
                 workflow_type=workflow_type,
