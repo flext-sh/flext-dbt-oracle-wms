@@ -48,7 +48,7 @@ src/flext_dbt_oracle_wms/
 
 ```bash
 make check
-make test # tests/{unit,data_quality,marts,staging}
+make tests # tests/{unit,data_quality,marts,staging}
 ```
 
 <!-- AIHUB-AGENTS-SCOPE-LOCAL-END -->
