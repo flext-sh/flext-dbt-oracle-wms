@@ -489,10 +489,9 @@ Create `.vscode/settings.json`:
 make check
 
 # Individual checks
-make lint       # SQL and Python linting
-make type-check # Python type checking
+make lints      # SQL and Python linting and Pyrefly type checking
 make security   # Security scanning
-make test       # All tests
+make tests      # All tests
 ```
 
 ## 🐛 Troubleshooting

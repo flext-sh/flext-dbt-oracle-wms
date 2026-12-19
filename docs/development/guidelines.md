@@ -792,10 +792,9 @@ cat target/compiled/flext_dbt_oracle_wms/models/staging/stg_wms__new_entity.sql
 make check
 
 # Individual quality checks
-make lint # SQL and Python linting
-make type-check
+make lints # SQL and Python linting and Pyrefly type checking
 make security # Security scans
-make test     # All tests including dbt
+make tests    # All tests including dbt
 ```
 
 ### Git Workflow
