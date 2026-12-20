@@ -40,8 +40,8 @@ class FlextDbtOracleWms(FlextDbtOracleWmsWorkflow):
         super().__init__(settings=settings, client=client, service=service)
 
 
-if TYPE_CHECKING:
-    dbt_oracle_wms: FlextDbtOracleWms
+dbt_oracle_wms: FlextDbtOracleWms
+"""The process-wide dbt_oracle_wms facade singleton; resolved on first read."""
 
 
 def __getattr__(name: str) -> FlextDbtOracleWms:
