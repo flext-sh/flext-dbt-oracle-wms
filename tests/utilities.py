@@ -42,7 +42,6 @@ class TestsFlextDbtOracleWmsUtilities(FlextTestsUtilities, FlextDbtOracleWmsUtil
                 health: p.Result[p.Api.HttpResponse] | None = None,
             ) -> None:
                 """Initialize canned boundary results and capture state."""
-                self.started: bool = False
                 self.extracted_entities: Sequence[str] = ()
                 self._entities: p.Result[Sequence[str]] = (
                     entities
@@ -60,16 +59,6 @@ class TestsFlextDbtOracleWmsUtilities(FlextTestsUtilities, FlextDbtOracleWmsUtil
                         m.Api.HttpResponse.model_validate({"status_code": 200}),
                     )
                 )
-
-            def start(self) -> p.Result[bool]:
-                """Mark the boundary started and report success.
-
-                Returns:
-                    The resulting ``p.Result[bool]``.
-
-                """
-                self.started = True
-                return r[bool].ok(value=True)
 
             def discover_entities(self) -> p.Result[Sequence[str]]:
                 """Report the canned entity catalog.
