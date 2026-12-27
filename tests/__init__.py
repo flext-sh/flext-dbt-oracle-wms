@@ -13,7 +13,7 @@ from flext_core.lazy import install_lazy_exports
 
 if TYPE_CHECKING:
     from flext_oracle_wms import e
-    from flext_tests import api, td, tf, tk, tm
+    from flext_tests import api, d, h, r, td, tf, tk, tm, x
 
     from flext_dbt_oracle_wms import (
         FlextDbtOracleWms,
@@ -28,13 +28,9 @@ if TYPE_CHECKING:
         FlextDbtOracleWmsUtilities,
         FlextDbtOracleWmsVersion,
         config,
-        d,
         dbt_oracle_wms,
-        h,
         main,
-        r,
         settings,
-        x,
     )
     from flext_dbt_oracle_wms.services import (
         FlextDbtOracleWmsBase,
@@ -79,14 +75,14 @@ _LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
     "api": "flext_tests",
     "c": ".constants",
     "config": "flext_dbt_oracle_wms",
-    "d": "flext_dbt_oracle_wms",
+    "d": "flext_tests",
     "dbt_oracle_wms": "flext_dbt_oracle_wms",
     "e": "flext_oracle_wms",
-    "h": "flext_dbt_oracle_wms",
+    "h": "flext_tests",
     "m": ".models",
     "main": "flext_dbt_oracle_wms",
     "p": ".protocols",
-    "r": "flext_dbt_oracle_wms",
+    "r": "flext_tests",
     "s": ".base",
     "settings": "flext_dbt_oracle_wms",
     "t": ".typings",
@@ -95,7 +91,7 @@ _LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
     "tk": "flext_tests",
     "tm": "flext_tests",
     "u": ".utilities",
-    "x": "flext_dbt_oracle_wms",
+    "x": "flext_tests",
 }
 __all__ = (
     "FlextDbtOracleWms",

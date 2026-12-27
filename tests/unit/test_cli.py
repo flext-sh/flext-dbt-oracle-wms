@@ -7,9 +7,9 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
-from flext_dbt_oracle_wms.services import FlextDbtOracleWmsClient
 from tests import (
     FlextDbtOracleWms,
+    FlextDbtOracleWmsClient,
     FlextDbtOracleWmsCliService,
     FlextDbtOracleWmsSettings,
     main,

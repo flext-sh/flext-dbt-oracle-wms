@@ -35,10 +35,6 @@ class FlextDbtOracleWmsProtocolsWmsClient:
             """Fetch data for a specific Oracle WMS entity."""
             ...
 
-        def start(self) -> p.Result[bool]:
-            """Start the Oracle WMS client."""
-            ...
-
         def health_check(self) -> p.Result[p.Api.HttpResponse]:
             """Check Oracle WMS API health."""
             ...
