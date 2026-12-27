@@ -9,7 +9,9 @@ from __future__ import annotations
 
 from typing import Annotated, ClassVar
 
-from flext_meltano import m, t
+from flext_meltano import m
+
+from flext_dbt_oracle_wms import t
 
 
 class FlextDbtOracleWmsModelsItems(m):

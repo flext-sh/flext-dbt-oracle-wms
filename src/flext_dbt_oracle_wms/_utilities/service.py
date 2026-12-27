@@ -9,9 +9,9 @@ from __future__ import annotations
 
 from collections.abc import Sequence
 
-from flext_meltano import r, u
+from flext_meltano import u
 
-from flext_dbt_oracle_wms import m, p, t
+from flext_dbt_oracle_wms import m, p, r, t
 
 
 class FlextDbtOracleWmsUtilitiesService:
