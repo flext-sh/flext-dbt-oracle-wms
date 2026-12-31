@@ -77,10 +77,10 @@ class FlextDbtOracleWmsCliService:
         """
         command_args = list(argv) if argv is not None else sys.argv[1:]
         command = command_args[0] if command_args else self._default_command
-        if command in {
+        if {
             c.Meltano.CMD_HELP_OPTION,
             c.Meltano.CMD_SHORT_HELP_OPTION,
-        }:
+        }.intersection(command_args):
             u.Cli.emit_raw(
                 "Usage: flext-dbt-oracle-wms "
                 "{discover,extract [entity],info,pipeline}\n"

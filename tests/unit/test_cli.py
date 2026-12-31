@@ -109,9 +109,9 @@ class TestsFlextDbtOracleWmsCli:
 
     @staticmethod
     def test_module_main_help_prints_usage(capsys: pytest.CaptureFixture[str]) -> None:
-        """Both help options succeed and list every command."""
-        for option in ("--help", "-h"):
-            tm.that(main([option]), eq=0)
+        """Both help options list every command and run none, after one too."""
+        for argv in (["--help"], ["-h"], ["pipeline", "-h"], ["extract", "--help"]):
+            tm.that(main(argv), eq=0)
             usage = capsys.readouterr().out
             for command in ("discover", "extract", "info", "pipeline"):
                 tm.that(usage, has=command)
