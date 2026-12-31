@@ -126,3 +126,12 @@ class TestsFlextDbtOracleWmsCli:
         stderr = capsys.readouterr().err
         tm.that(stderr, has="pipeline: ")
         tm.that(stderr, has="dbt run failed")
+
+    def test_successful_command_prints_its_result(
+        self, capsys: pytest.CaptureFixture[str]
+    ) -> None:
+        """A successful command writes its result to stdout."""
+        facade, _, _ = self._build_public_facade()
+        service = FlextDbtOracleWmsCliService(service=facade)
+        tm.that(service.main(["info"]), eq=0)
+        tm.that(capsys.readouterr().out, has="FLEXT DBT Oracle WMS")

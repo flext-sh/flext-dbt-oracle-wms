@@ -65,6 +65,7 @@ class FlextDbtOracleWmsCliService:
         if result.failure:
             u.Cli.emit_raw(f"{command}: {result.error}\n", error=True)
             return 1
+        u.Cli.emit_raw(f"{result.value}\n")
         return 0
 
     def main(self, argv: Sequence[str] | None = None) -> int:
