@@ -115,3 +115,14 @@ class TestsFlextDbtOracleWmsCli:
             usage = capsys.readouterr().out
             for command in ("discover", "extract", "info", "pipeline"):
                 tm.that(usage, has=command)
+
+    def test_failed_command_prints_the_reason(
+        self, capsys: pytest.CaptureFixture[str]
+    ) -> None:
+        """A failed command exits 1 and writes its failure to stderr."""
+        facade, _, _ = self._build_public_facade(pipeline_should_fail=True)
+        service = FlextDbtOracleWmsCliService(service=facade)
+        tm.that(service.main(["pipeline"]), eq=1)
+        stderr = capsys.readouterr().err
+        tm.that(stderr, has="pipeline: ")
+        tm.that(stderr, has="dbt run failed")
