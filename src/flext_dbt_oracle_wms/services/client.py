@@ -163,17 +163,16 @@ class FlextDbtOracleWmsClient:
     def test_oracle_wms_connection(self) -> p.Result[p.DbtOracleWms.ConnectionStatus]:
         """Validate Oracle WMS connectivity using the real health endpoint.
 
+        The WMS client is not started, so the check closes its own connection.
+
         Returns:
             Result wrapping the connection status, or a failure from
-            client acquisition, startup, or the health check.
+            client acquisition or the health check.
 
         """
         client_result = self._get_wms_client()
         if client_result.failure:
             return r[p.DbtOracleWms.ConnectionStatus].from_failure(client_result)
-        start_result = client_result.value.start()
-        if start_result.failure:
-            return r[p.DbtOracleWms.ConnectionStatus].from_failure(start_result)
         health_result = client_result.value.health_check()
         if health_result.failure:
             return r[p.DbtOracleWms.ConnectionStatus].from_failure(health_result)
