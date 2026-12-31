@@ -62,7 +62,10 @@ class FlextDbtOracleWmsCliService:
             self.logger.error("Unknown command", command=command)
             return 1
         result = func()
-        return 1 if result.failure else 0
+        if result.failure:
+            u.Cli.emit_raw(f"{command}: {result.error}\n", error=True)
+            return 1
+        return 0
 
     def main(self, argv: Sequence[str] | None = None) -> int:
         """Run the package CLI from argv-like input.
