@@ -1,3 +1,4 @@
+# AUTO-GENERATED FILE — Regenerate with: make check
 """Test constants for flext-dbt-oracle-wms tests.
 
 Provides TestsFlextDbtOracleWmsConstants, extending FlextTestsConstants with
@@ -12,12 +13,16 @@ from __future__ import annotations
 from flext_tests import FlextTestsConstants
 
 from tests import FlextDbtOracleWmsConstants
+from tests._constants import TestsFlextDbtOracleWmsConstantsApi
 
 
 class TestsFlextDbtOracleWmsConstants(FlextDbtOracleWmsConstants, FlextTestsConstants):
     """Test constants for flext-dbt-oracle-wms."""
 
-    class Tests(FlextTestsConstants.Tests):
+    class Tests(
+        FlextTestsConstants.Tests,
+        TestsFlextDbtOracleWmsConstantsApi,
+    ):
         """Test-scoped constants facade."""
 
 

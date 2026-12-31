@@ -15,6 +15,7 @@ from tests import (
     FlextDbtOracleWms,
     FlextDbtOracleWmsClient,
     FlextDbtOracleWmsSettings,
+    c,
     m,
     p,
     r,
@@ -26,12 +27,10 @@ from tests import (
 class TestsFlextDbtOracleWmsApi:
     """Behavior contract for FlextDbtOracleWms public methods."""
 
-    _BASE_URL = "https://wms.example.com"
-    _TRACKING_ID = "oracle_wms_to_dbt:dbt_oracle_wms"
-
-    def _settings(self) -> FlextDbtOracleWmsSettings:
+    @staticmethod
+    def _settings() -> FlextDbtOracleWmsSettings:
         return FlextDbtOracleWmsSettings.model_validate({
-            "DbtOracleWms": {"oracle_wms_base_url": self._BASE_URL},
+            "DbtOracleWms": {"oracle_wms_base_url": c.Tests.BASE_URL},
         })
 
     def _facade(
@@ -188,7 +187,7 @@ class TestsFlextDbtOracleWmsApi:
         tm.ok(result.success)
         tm.that(result.value.workflow_status, eq="completed")
         tm.that(result.value.entity_names, eq=("items",))
-        tm.that(result.value.tracking_id, eq=self._TRACKING_ID)
+        tm.that(result.value.tracking_id, eq=c.Tests.TRACKING_ID)
 
     def test_run_workflow_default_path_extracts_metadata(self) -> None:
         """Test run workflow default path extracts metadata."""
@@ -208,7 +207,7 @@ class TestsFlextDbtOracleWmsApi:
 
         tm.ok(result.success)
         tm.that(result.value.workflow_status, eq="metadata_extracted")
-        tm.that(result.value.tracking_id, eq=self._TRACKING_ID)
+        tm.that(result.value.tracking_id, eq=c.Tests.TRACKING_ID)
 
     def test_run_workflow_propagates_pipeline_failure(self) -> None:
         """Test run workflow propagates pipeline failure."""
