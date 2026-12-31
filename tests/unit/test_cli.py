@@ -7,6 +7,8 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
+import pytest
+
 from tests import (
     FlextDbtOracleWms,
     FlextDbtOracleWmsClient,
@@ -104,3 +106,12 @@ class TestsFlextDbtOracleWmsCli:
     def test_module_main_uses_public_cli_entrypoint() -> None:
         """Test module main uses public cli entrypoint."""
         tm.that(main(["info"]), eq=0)
+
+    @staticmethod
+    def test_module_main_help_prints_usage(capsys: pytest.CaptureFixture[str]) -> None:
+        """Both help options succeed and list every command."""
+        for option in ("--help", "-h"):
+            tm.that(main([option]), eq=0)
+            usage = capsys.readouterr().out
+            for command in ("discover", "extract", "info", "pipeline"):
+                tm.that(usage, has=command)
