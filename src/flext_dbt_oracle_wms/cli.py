@@ -11,7 +11,7 @@ import sys
 from collections.abc import Callable, Mapping, MutableMapping, Sequence
 from typing import ClassVar
 
-from flext_dbt_oracle_wms import FlextDbtOracleWms, p, r, t, u
+from flext_dbt_oracle_wms import FlextDbtOracleWms, c, p, r, t, u
 
 
 class FlextDbtOracleWmsCliService:
@@ -77,6 +77,15 @@ class FlextDbtOracleWmsCliService:
         """
         command_args = list(argv) if argv is not None else sys.argv[1:]
         command = command_args[0] if command_args else self._default_command
+        if {
+            c.Meltano.CMD_HELP_OPTION,
+            c.Meltano.CMD_SHORT_HELP_OPTION,
+        }.intersection(command_args):
+            u.Cli.emit_raw(
+                "Usage: flext-dbt-oracle-wms "
+                "{discover,extract [entity],info,pipeline}\n"
+            )
+            return 0
         command_options: MutableMapping[str, t.JsonValue | None] = {}
         if command == "extract" and len(command_args) > 1:
             command_options["entity"] = command_args[1]
